@@ -18,6 +18,7 @@ media/
 venv/
 env/
 ENV/
+.env
 
 # PyCharm
 .idea/

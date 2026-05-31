@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static thumbnail %}
+
+{% block content %}
+<section class="hero-section py-5 bg-light">
+    <div class="container text-center">
+        <h2 class="display-5 fw-bold mb-3">Современный Слайдер Проектов</h2>
+        <p class="lead text-muted mb-5">Наслаждайтесь плавным перелистыванием и полноэкранной галереей</p>
+    </div>
+</section>
+
+<section class="slider-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                {% if slides %}
+                <!-- Main Slider -->
+                <div class="slider-main mb-4">
+                    {% for slide in slides %}
+                    <div class="slider-item">
+                        <div class="image-wrapper" data-slide-index="{{ forloop.counter0 }}">
+                            <img src="{{ slide.image.url }}" alt="{{ slide.title }}"
+                                class="img-fluid rounded shadow-sm">
+                            <div class="slider-caption">{{ slide.title }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Nav Slider (Thumbnails) -->
+                <div class="slider-nav">
+                    {% for slide in slides %}
+                    <div class="slider-nav-item mx-2">
+                        <img src="{% thumbnail slide.image 150x100 crop %}" alt="{{ slide.title }}"
+                            class="img-fluid rounded border cursor-pointer">
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Lightbox Data Elements -->
+                <div id="lightbox-data" class="d-none">
+                    {% for slide in slides %}
+                    <div class="lightbox-item-data" data-src="{{ slide.image.url }}" data-title="{{ slide.title }}">
+                    </div>
+                    {% endfor %}
+                </div>
+
+                {% else %}
+                <div class="alert alert-info text-center">
+                    Слайды не найдены. Добавьте их в <a href="/admin/slider/sliderimage/">админ-панели</a>.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section py-5 bg-white">
+    <div class="container py-4">
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4 text-center">
+                <div class="feature-icon bg-primary bg-gradient text-white rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center"
+                    style="width: 80px; height: 80px; font-size: 32px;">
+                    1
+                </div>
+                <h4 class="fw-semibold">Синхронизация</h4>
+                <p class="text-muted">Два слайдера (главный и миниатюры) плавно переключаются одновременно.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="feature-icon bg-success bg-gradient text-white rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center"
+                    style="width: 80px; height: 80px; font-size: 32px;">
+                    2
+                </div>
+                <h4 class="fw-semibold">Drag & Drop</h4>
+                <p class="text-muted">Меняйте порядок изображений прямо в админ-панели Django удобным перетаскиванием.
+                </p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="feature-icon bg-danger bg-gradient text-white rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center"
+                    style="width: 80px; height: 80px; font-size: 32px;">
+                    3
+                </div>
+                <h4 class="fw-semibold">Галерея</h4>
+                <p class="text-muted">При клике на большую фотографию она открывается на весь экран.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% end block %}
